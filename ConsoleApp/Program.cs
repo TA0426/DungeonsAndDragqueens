@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 
 using var client = new HttpClient
 {
-    BaseAddress = new Uri("http://localhost:5209")
+    BaseAddress = new Uri("http://localhost:8080")
 };
 
 while (true)
@@ -15,36 +15,46 @@ while (true)
     Console.Write("Skriv inn passord: ");
     var password = Console.ReadLine() ?? "";
 
-    var loginResponse = await client.PostAsJsonAsync(
-        "/auth/login",
-        new { username, password });
-
-    if (!loginResponse.IsSuccessStatusCode)
+    try
     {
-        var error = await loginResponse.Content.ReadAsStringAsync();
+        var loginResponse = await client.PostAsJsonAsync(
+            "/auth/login",
+            new { username, password });
 
-        Console.WriteLine(
-            $"Innlogging mislyktes. Status: {(int)loginResponse.StatusCode}");
+        if (!loginResponse.IsSuccessStatusCode)
+        {
+            var error = await loginResponse.Content.ReadAsStringAsync();
 
-        Console.WriteLine(error);
+            Console.WriteLine(
+                $"Innlogging mislyktes. Status: {(int)loginResponse.StatusCode}");
 
+            Console.WriteLine(error);
+
+            continue;
+        }
+
+        var login = await loginResponse.Content
+            .ReadFromJsonAsync<LoginResponse>();
+
+        if (login is null)
+        {
+            Console.WriteLine("Kunne ikke lese token.");
+            continue;
+        }
+
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", login.Token);
+
+        Console.WriteLine("Innlogging vellykket.");
+        Console.WriteLine($"JWT-token: {login.Token}");
+    }
+    catch (HttpRequestException)
+    {
+        Console.WriteLine("Fikk ikke kontakt med API-et. Start API-et og prøv igjen.");
         continue;
     }
 
-    var login = await loginResponse.Content
-        .ReadFromJsonAsync<LoginResponse>();
 
-    if (login is null)
-    {
-        Console.WriteLine("Kunne ikke lese token.");
-        continue;
-    }
-
-    client.DefaultRequestHeaders.Authorization =
-        new AuthenticationHeaderValue("Bearer", login.Token);
-
-    Console.WriteLine("Innlogging vellykket.");
-    Console.WriteLine($"JWT-token: {login.Token}");
 
     Console.WriteLine("Dungeons and Dragqueens: If you die, you die!");
     Console.WriteLine();

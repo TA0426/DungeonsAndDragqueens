@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ConsoleApp (integrated terminal)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build ConsoleApp",
+            "program": "${workspaceFolder}/ConsoleApp/bin/Debug/net10.0/ConsoleApp.dll",
+            "cwd": "${workspaceFolder}/ConsoleApp",
+            "console": "integratedTerminal"
+        }
+    ]
+}

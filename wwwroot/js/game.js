@@ -529,7 +529,9 @@ function renderWeapons() {
 	select.onchange = async () => {
 		renderGearArt();
 		const characterId = byId("character-select").value;
-		const weapon = api.inventory.find((item) => item.id === select.value);
+		const weapon = api.inventory.find(
+			(item) => item.id === select.value,
+		);
 		if (!characterId || !weapon) return;
 		select.disabled = true;
 		try {
@@ -963,18 +965,18 @@ async function chooseLoot(result) {
 		name.textContent = `${item.name} · LV ${item.level}`;
 		const stats = document.createElement("p");
 		stats.textContent =
-			(item.type === "weapon" || item.type === "sword")
+			item.type === "weapon" || item.type === "sword"
 				? `Weapon · +${item.damage} damage`
 				: `${item.slot} · ${item.defense} defense${item.swordDamageBonus ? ` · +${item.swordDamageBonus} weapon damage` : ""}`;
 		const character = api.characters.find(
 			(hero) => hero.id === api.selectedCharacterId,
 		);
 		const equippedId =
-			(item.type === "weapon" || item.type === "sword")
+			item.type === "weapon" || item.type === "sword"
 				? character?.swordId
 				: character?.[`${item.slot.toLowerCase()}Id`];
 		const equippedLevel =
-			(item.type === "weapon" || item.type === "sword")
+			item.type === "weapon" || item.type === "sword"
 				? character?.swordLevel
 				: character?.[`${item.slot.toLowerCase()}Level`];
 		const equippedStatus = document.createElement("p");
@@ -988,7 +990,7 @@ async function chooseLoot(result) {
 		const owned = api.inventory.filter(
 			(gear) =>
 				gear.type === item.type &&
-				((item.type === "weapon" || item.type === "sword")
+				(item.type === "weapon" || item.type === "sword"
 					? gear.swordId === item.itemId
 					: gear.armorId === item.itemId),
 		);
@@ -1094,7 +1096,7 @@ async function chooseLoot(result) {
 async function loadMusic() {
 	const select = byId("music-track");
 	try {
-		const response = await fetch("/audio/tracks.json", {
+		const response = await fetch("audio/tracks.json", {
 			cache: "no-store",
 		});
 		if (!response.ok) throw new Error("Track list unavailable");
@@ -1115,7 +1117,7 @@ const audio = byId("game-music");
 byId("music-track").addEventListener("change", (event) => {
 	const file = event.target.value;
 	audio.pause();
-	audio.src = file ? `/audio/${encodeURIComponent(file)}` : "";
+	audio.src = file ? `audio/${encodeURIComponent(file)}` : "";
 	byId("music-toggle").textContent = "▶";
 });
 byId("music-toggle").addEventListener("click", async () => {
