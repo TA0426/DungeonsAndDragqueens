@@ -46,7 +46,7 @@ Open [http://localhost:5209](http://localhost:5209). The app applies EF Core mig
 
 ## Accounts
 
-Create an account in the browser or call `POST /auth/register`. Usernames are 3–32 letters, digits, underscores, or hyphens. Passwords must be at least 12 characters. Passwords are stored as hashes. Login returns a short-lived JWT, and characters are scoped to the account that created them.
+Create an account in the browser or call `POST /auth/register`. Usernames are 3–32 letters, digits, underscores, or hyphens. Passwords must be at least 5 characters. Passwords are stored as hashes. Login returns a short-lived JWT, and characters are scoped to the account that created them.
 
 The browser keeps the token in `sessionStorage` for the current tab session. Log out to remove it. Use HTTPS and a private signing key outside development.
 
