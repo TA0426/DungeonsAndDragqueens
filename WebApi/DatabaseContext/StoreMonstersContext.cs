@@ -29,6 +29,26 @@ public class StoreMonstersContext(
         modelBuilder.Entity<CharacterDungeonProgress>()
             .HasIndex(progress => new { progress.CharacterId, progress.DungeonId })
             .IsUnique();
+        modelBuilder.Entity<CharacterInventoryItem>()
+           .HasOne<StoreCharacter>()
+           .WithMany()
+           .HasForeignKey(e => e.CharacterId)
+           .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<CharacterDungeonProgress>()
+            .HasOne<StoreCharacter>()
+            .WithMany()
+            .HasForeignKey(e => e.CharacterId)
+            .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<CharacterMonsterProgress>()
+            .HasOne<StoreCharacter>()
+            .WithMany()
+            .HasForeignKey(e => e.CharacterId)
+            .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<CharacterLootOffer>()
+            .HasOne<StoreCharacter>()
+            .WithMany()
+            .HasForeignKey(e => e.CharacterId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 
     public StoreMonster Add(StoreMonster monster)

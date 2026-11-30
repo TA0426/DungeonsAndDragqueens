@@ -75,6 +75,8 @@ namespace DungeonsAndDragqueens.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CharacterId");
+
                     b.ToTable("CharacterInventoryItems");
                 });
 
@@ -96,6 +98,8 @@ namespace DungeonsAndDragqueens.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CharacterId");
+
                     b.ToTable("CharacterLootOffers");
                 });
 
@@ -115,6 +119,8 @@ namespace DungeonsAndDragqueens.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CharacterId");
 
                     b.ToTable("CharacterMonsterProgress");
                 });
@@ -332,6 +338,42 @@ namespace DungeonsAndDragqueens.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Swords");
+                });
+
+            modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterDungeonProgress", b =>
+                {
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreCharacter", null)
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterInventoryItem", b =>
+                {
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreCharacter", null)
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterLootOffer", b =>
+                {
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreCharacter", null)
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterMonsterProgress", b =>
+                {
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreCharacter", null)
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
