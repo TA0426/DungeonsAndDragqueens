@@ -75,7 +75,11 @@ namespace DungeonsAndDragqueens.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ArmorId");
+
                     b.HasIndex("CharacterId");
+
+                    b.HasIndex("SwordId");
 
                     b.ToTable("CharacterInventoryItems");
                 });
@@ -121,6 +125,8 @@ namespace DungeonsAndDragqueens.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CharacterId");
+
+                    b.HasIndex("MonsterId");
 
                     b.ToTable("CharacterMonsterProgress");
                 });
@@ -351,11 +357,21 @@ namespace DungeonsAndDragqueens.Migrations
 
             modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterInventoryItem", b =>
                 {
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreArmor", null)
+                        .WithMany()
+                        .HasForeignKey("ArmorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("DungeonsAndDragqueens.Core.StoreCharacter", null)
                         .WithMany()
                         .HasForeignKey("CharacterId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreSword", null)
+                        .WithMany()
+                        .HasForeignKey("SwordId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterLootOffer", b =>
@@ -373,6 +389,12 @@ namespace DungeonsAndDragqueens.Migrations
                         .WithMany()
                         .HasForeignKey("CharacterId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DungeonsAndDragqueens.Core.StoreMonster", null)
+                        .WithMany()
+                        .HasForeignKey("MonsterId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 #pragma warning restore 612, 618
