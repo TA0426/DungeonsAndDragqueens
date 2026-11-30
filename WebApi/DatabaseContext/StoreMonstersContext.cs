@@ -49,6 +49,22 @@ public class StoreMonstersContext(
             .WithMany()
             .HasForeignKey(e => e.CharacterId)
             .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<CharacterInventoryItem>()
+            .HasOne<StoreSword>()
+            .WithMany()
+            .HasForeignKey(e => e.SwordId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<CharacterInventoryItem>()
+            .HasOne<StoreArmor>()
+            .WithMany()
+            .HasForeignKey(e => e.ArmorId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<CharacterMonsterProgress>()
+            .HasOne<StoreMonster>()
+            .WithMany()
+            .HasForeignKey(e => e.MonsterId)
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 
     public StoreMonster Add(StoreMonster monster)
