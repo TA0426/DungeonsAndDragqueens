@@ -1,4 +1,4 @@
-# Dungeons & Dragqueens
+# Terminally Online RPG
 
 A browser-based, text-first RPG backed by ASP.NET Core, PostgreSQL, and a small JavaScript client. Players can create an account, build characters, fight monsters, collect XP, equip weapons, and rest at camp.
 

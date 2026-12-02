@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 using var client = new HttpClient
@@ -56,7 +56,7 @@ while (true)
 
 
 
-    Console.WriteLine("Dungeons and Dragqueens: If you die, you die!");
+    Console.WriteLine("Terminally Online RPG: If you die, you die!");
     Console.WriteLine();
     Console.WriteLine("1. Add monster");
     Console.WriteLine("2. Add character");
