@@ -65,3 +65,5 @@ Put your own `.mp3`, `.ogg`, or `.wav` files in `wwwroot/audio`, then list them 
 - `DungeonsAndDragqueens.Infrastructure/` — Terraform deployment files
 
 API routes and example requests are in [api.md](api.md); the HTTP scratch file is [DungeonsAndDragqueens.http](DungeonsAndDragqueens.http).
+
+Thanks to Alex for giving me a better name for the RPG!
