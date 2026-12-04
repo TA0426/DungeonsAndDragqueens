@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace DungeonsAndDragqueens.Migrations
+namespace TerminallyOnlineRpg.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

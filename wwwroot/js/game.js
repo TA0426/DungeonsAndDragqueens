@@ -1,6 +1,6 @@
 const api = {
-	token: sessionStorage.getItem("dd-token"),
-	userName: sessionStorage.getItem("dd-user"),
+	token: sessionStorage.getItem("terminally-online-rpg-token"),
+	userName: sessionStorage.getItem("terminally-online-rpg-user"),
 	isRegistering: false,
 	characters: [],
 	monsters: [],
@@ -9,9 +9,9 @@ const api = {
 	armors: [],
 	inventory: [],
 	features: null,
-	selectedCharacterId: sessionStorage.getItem("dd-character"),
-	selectedMonsterId: sessionStorage.getItem("dd-monster"),
-	selectedDungeonId: sessionStorage.getItem("dd-dungeon"),
+	selectedCharacterId: sessionStorage.getItem("terminally-online-rpg-character"),
+	selectedMonsterId: sessionStorage.getItem("terminally-online-rpg-monster"),
+	selectedDungeonId: sessionStorage.getItem("terminally-online-rpg-dungeon"),
 };
 
 const characterArt = {
@@ -180,8 +180,8 @@ function updateBattleHp(
 function setLoggedIn(token, userName) {
 	api.token = token;
 	api.userName = userName;
-	sessionStorage.setItem("dd-token", token);
-	sessionStorage.setItem("dd-user", userName);
+	sessionStorage.setItem("terminally-online-rpg-token", token);
+	sessionStorage.setItem("terminally-online-rpg-user", userName);
 	byId("auth-screen").hidden = true;
 	byId("game-screen").hidden = false;
 	byId("logout-button").hidden = false;
@@ -191,9 +191,9 @@ function setLoggedIn(token, userName) {
 }
 
 function logOut() {
-	sessionStorage.removeItem("dd-token");
-	sessionStorage.removeItem("dd-user");
-	sessionStorage.removeItem("dd-character");
+	sessionStorage.removeItem("terminally-online-rpg-token");
+	sessionStorage.removeItem("terminally-online-rpg-user");
+	sessionStorage.removeItem("terminally-online-rpg-character");
 	api.token = null;
 	api.userName = null;
 	api.selectedCharacterId = null;
@@ -368,7 +368,7 @@ function renderCharacters() {
 					method: "DELETE",
 				});
 				if (api.selectedCharacterId === character.id) {
-					sessionStorage.removeItem("dd-character");
+					sessionStorage.removeItem("terminally-online-rpg-character");
 					api.selectedCharacterId = null;
 				}
 				await refreshGame();
@@ -389,7 +389,7 @@ function renderCharacters() {
 async function selectCharacter(id) {
 	api.selectedCharacterId = id;
 	byId("recruit-panel").open = false;
-	sessionStorage.setItem("dd-character", id);
+	sessionStorage.setItem("terminally-online-rpg-character", id);
 	try {
 		[api.inventory, api.dungeons] = await Promise.all([
 			request(`/StoreCharacters/${id}/inventory`),
@@ -473,7 +473,7 @@ function renderDungeons() {
 				return;
 			}
 			api.selectedDungeonId = dungeon.id;
-			sessionStorage.setItem("dd-dungeon", dungeon.id);
+			sessionStorage.setItem("terminally-online-rpg-dungeon", dungeon.id);
 			select.value = dungeon.id;
 			renderDungeons();
 		};
@@ -491,7 +491,7 @@ function renderDungeons() {
 		)
 			return;
 		api.selectedDungeonId = select.value;
-		sessionStorage.setItem("dd-dungeon", select.value);
+		sessionStorage.setItem("terminally-online-rpg-dungeon", select.value);
 		renderDungeons();
 	};
 }
@@ -955,7 +955,7 @@ async function chooseLoot(result) {
 	const countdown = byId("loot-countdown");
 	let selectLoot;
 	root.replaceChildren();
-	autoLoot.checked = localStorage.getItem("dd-auto-loot") !== "false";
+	autoLoot.checked = localStorage.getItem("terminally-online-rpg-auto-loot") !== "false";
 	for (const [index, item] of result.lootChoices.entries()) {
 		const card = document.createElement("article");
 		card.className = "loot-card";
@@ -1086,7 +1086,7 @@ async function chooseLoot(result) {
 		};
 		selectLoot = claimLoot;
 		autoLoot.onchange = () => {
-			localStorage.setItem("dd-auto-loot", String(autoLoot.checked));
+			localStorage.setItem("terminally-online-rpg-auto-loot", String(autoLoot.checked));
 			startCountdown();
 		};
 		startCountdown();

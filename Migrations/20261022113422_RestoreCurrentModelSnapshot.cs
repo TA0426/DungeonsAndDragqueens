@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace DungeonsAndDragqueens.Migrations
+namespace TerminallyOnlineRpg.Migrations
 {
     public partial class RestoreCurrentModelSnapshot : Migration
     {

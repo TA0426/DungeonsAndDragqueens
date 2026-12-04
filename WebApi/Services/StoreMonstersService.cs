@@ -1,8 +1,8 @@
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
-using DungeonsAndDragqueens.Core.Interfaces;
+using TerminallyOnlineRpg.Core.Interfaces;
 
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 public class StoreMonstersService(

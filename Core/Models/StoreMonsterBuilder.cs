@@ -1,4 +1,4 @@
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
 public class StoreMonsterBuilder
 {

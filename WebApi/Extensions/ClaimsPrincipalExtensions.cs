@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace DungeonsAndDragqueens.WebApi.Extensions;
+namespace TerminallyOnlineRpg.WebApi.Extensions;
 
 public static class ClaimsPrincipalExtensions
 {

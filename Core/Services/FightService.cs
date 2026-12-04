@@ -1,6 +1,6 @@
-namespace DungeonsAndDragqueens.Core.Services;
+namespace TerminallyOnlineRpg.Core.Services;
 
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
 public class FightService
 {

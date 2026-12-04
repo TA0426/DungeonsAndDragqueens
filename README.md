@@ -18,7 +18,7 @@ The Compose file currently supplies development credentials directly to its cont
 
 This runs the API on your computer and PostgreSQL in Docker. It requires the .NET 10 SDK and Docker Desktop. Run commands from the repository root.
 
-The project includes a `UserSecretsId` in `DungeonsAndDragqueens.csproj`. That ID must be committed, but each developer sets their own local values. Set the connection string to match the local PostgreSQL credentials configured for the Compose `db` service. Use `Host=localhost` when connecting from the API running on your computer:
+The project includes a `UserSecretsId` in `TerminallyOnlineRpg.csproj`. That ID must be committed, but each developer sets their own local values. Set the connection string to match the local PostgreSQL credentials configured for the Compose `db` service. Use `Host=localhost` when connecting from the API running on your computer:
 
 ```powershell
 docker compose up -d db
@@ -39,7 +39,7 @@ dotnet user-secrets set "Jwt:Key" $jwtKey
 Replace `YOUR_LOCAL_POSTGRES_PASSWORD` with the password configured for your local PostgreSQL service. Do not commit your actual connection string or JWT key. Then start the API:
 
 ```powershell
-dotnet run --project .\DungeonsAndDragqueens.csproj
+dotnet run --project .\TerminallyOnlineRpg.csproj
 ```
 
 Open [http://localhost:5209](http://localhost:5209). The app applies EF Core migrations and seeds starter game data on startup. For the local API, PostgreSQL uses `Host=localhost`; inside Docker Compose, the API connects to PostgreSQL using `Host=db`.
@@ -56,14 +56,14 @@ Put your own `.mp3`, `.ogg`, or `.wav` files in `wwwroot/audio`, then list them 
 
 ## Projects
 
-- `DungeonsAndDragqueens.csproj` — API and browser host
-- `DungeonsAndDragqueens.Tests/` — automated tests
+- `TerminallyOnlineRpg.csproj` — API and browser host
+- `TerminallyOnlineRpg.Tests/` — automated tests
 - `ConsoleApp/` — optional command-line client
 - `Core/` — game models, DTOs, and combat rules
 - `WebApi/` — controllers, database context, and application services
 - `Migrations/` — PostgreSQL schema history
-- `DungeonsAndDragqueens.Infrastructure/` — Terraform deployment files
+- `TerminallyOnlineRpg.Infrastructure/` — Terraform deployment files
 
-API routes and example requests are in [api.md](api.md); the HTTP scratch file is [DungeonsAndDragqueens.http](DungeonsAndDragqueens.http).
+API routes and example requests are in [api.md](api.md); the HTTP scratch file is [TerminallyOnlineRpg.http](TerminallyOnlineRpg.http).
 
 Thanks to Alex for giving me a better name for the RPG!

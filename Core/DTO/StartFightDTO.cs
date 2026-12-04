@@ -1,4 +1,4 @@
-namespace DungeonsAndDragqueens.Core;
+namespace TerminallyOnlineRpg.Core;
 
 using System.ComponentModel.DataAnnotations;
 

@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace DungeonsAndDragqueens.Migrations
+namespace TerminallyOnlineRpg.Migrations
 {
     /// <inheritdoc />
     public partial class SyncModelAfterCascadeDelete : Migration

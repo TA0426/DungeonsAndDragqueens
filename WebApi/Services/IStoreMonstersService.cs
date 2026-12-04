@@ -1,6 +1,6 @@
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
 
 public interface IStoreMonstersService

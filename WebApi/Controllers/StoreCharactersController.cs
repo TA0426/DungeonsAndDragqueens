@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.WebApi.Extensions;
-using DungeonsAndDragqueens.WebApi.Services;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.WebApi.Extensions;
+using TerminallyOnlineRpg.WebApi.Services;
 
-namespace DungeonsAndDragqueens.WebApi.Controllers;
+namespace TerminallyOnlineRpg.WebApi.Controllers;
 
 [ApiController]
 [Route("/[controller]")]
@@ -130,7 +130,7 @@ public class StoreCharactersController(CharacterService service) : ControllerBas
         return Ok(new
         {
             swordName = sword?.Name,
-            swordDamage = DungeonsAndDragqueens.Core.GearStats.AtLevel(sword?.Damage ?? 0, character.SwordLevel)
+            swordDamage = TerminallyOnlineRpg.Core.GearStats.AtLevel(sword?.Damage ?? 0, character.SwordLevel)
         });
     }
 
@@ -153,7 +153,7 @@ public class StoreCharactersController(CharacterService service) : ControllerBas
         var character = await service.EquipArmorAsync(characterId, armorId, level, slot, userId);
         if (character is null) return NotFound("Character or matching armor not found.");
         var armor = await service.GetArmorAsync(armorId);
-        return Ok(new { armorName = armor!.Name, armor.Slot, defense = DungeonsAndDragqueens.Core.GearStats.AtLevel(armor.Defense, level), swordDamageBonus = DungeonsAndDragqueens.Core.GearStats.AtLevel(armor.SwordDamageBonus, level) });
+        return Ok(new { armorName = armor!.Name, armor.Slot, defense = TerminallyOnlineRpg.Core.GearStats.AtLevel(armor.Defense, level), swordDamageBonus = TerminallyOnlineRpg.Core.GearStats.AtLevel(armor.SwordDamageBonus, level) });
     }
 
     [HttpPost("{id:guid}/camp")]

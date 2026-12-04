@@ -1,4 +1,4 @@
-namespace DungeonsAndDragqueens.Core.Models;
+namespace TerminallyOnlineRpg.Core.Models;
 
 public class PlayerAccount
 {

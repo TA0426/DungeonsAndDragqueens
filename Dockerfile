@@ -9,8 +9,8 @@ COPY . .
 
 
 # Restore + publish
-RUN dotnet restore "DungeonsAndDragqueens.csproj"
-RUN dotnet publish "DungeonsAndDragqueens.csproj" -c Release -o /app/publish --no-restore
+RUN dotnet restore "TerminallyOnlineRpg.csproj"
+RUN dotnet publish "TerminallyOnlineRpg.csproj" -c Release -o /app/publish --no-restore
 
 # ---------- RUNTIME ----------
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
@@ -18,4 +18,4 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
-ENTRYPOINT ["dotnet", "DungeonsAndDragqueens.dll"]
+ENTRYPOINT ["dotnet", "TerminallyOnlineRpg.dll"]

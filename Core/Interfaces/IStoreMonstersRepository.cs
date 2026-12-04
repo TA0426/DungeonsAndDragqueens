@@ -1,6 +1,6 @@
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
-namespace DungeonsAndDragqueens.Core.Interfaces;
+namespace TerminallyOnlineRpg.Core.Interfaces;
 
 public interface IStoreMonstersRepository
 {

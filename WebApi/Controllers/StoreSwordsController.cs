@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.WebApi.Services;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.WebApi.Services;
 
-namespace DungeonsAndDragqueens.WebApi.Controllers;
+namespace TerminallyOnlineRpg.WebApi.Controllers;
 
 [ApiController]
 [Route("/[controller]")]

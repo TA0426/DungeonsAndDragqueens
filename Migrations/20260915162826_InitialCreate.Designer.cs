@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 
 #nullable disable
 
-namespace DungeonsAndDragqueens.Migrations
+namespace TerminallyOnlineRpg.Migrations
 {
     [DbContext(typeof(StoreMonstersContext))]
     [Migration("20260915162826_InitialCreate")]
@@ -25,7 +25,7 @@ namespace DungeonsAndDragqueens.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("DungeonsAndDragqueens.Core.CharacterMonsterProgress", b =>
+            modelBuilder.Entity("TerminallyOnlineRpg.Core.CharacterMonsterProgress", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -45,7 +45,7 @@ namespace DungeonsAndDragqueens.Migrations
                     b.ToTable("CharacterMonsterProgress");
                 });
 
-            modelBuilder.Entity("DungeonsAndDragqueens.Core.StoreCharacter", b =>
+            modelBuilder.Entity("TerminallyOnlineRpg.Core.StoreCharacter", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,7 +84,7 @@ namespace DungeonsAndDragqueens.Migrations
                     b.ToTable("Characters");
                 });
 
-            modelBuilder.Entity("DungeonsAndDragqueens.Core.StoreMonster", b =>
+            modelBuilder.Entity("TerminallyOnlineRpg.Core.StoreMonster", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -119,7 +119,7 @@ namespace DungeonsAndDragqueens.Migrations
                     b.ToTable("StoreMonsters");
                 });
 
-            modelBuilder.Entity("DungeonsAndDragqueens.Core.StoreSword", b =>
+            modelBuilder.Entity("TerminallyOnlineRpg.Core.StoreSword", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

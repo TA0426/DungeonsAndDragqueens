@@ -2,13 +2,13 @@ using System.ComponentModel.DataAnnotations;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using DungeonsAndDragqueens.WebApi.Services;
-using DungeonsAndDragqueens.WebApi.Extensions;
+using TerminallyOnlineRpg.WebApi.Services;
+using TerminallyOnlineRpg.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
-namespace DungeonsAndDragqueens.WebApi.Controllers;
+namespace TerminallyOnlineRpg.WebApi.Controllers;
 
 [ApiController]
 [Route("auth")]

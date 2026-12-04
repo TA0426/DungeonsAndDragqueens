@@ -1,6 +1,6 @@
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 public static class DungeonCatalog
 {

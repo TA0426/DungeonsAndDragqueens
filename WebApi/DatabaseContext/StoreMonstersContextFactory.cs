@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace DungeonsAndDragqueens.WebApi.DatabaseContext;
+namespace TerminallyOnlineRpg.WebApi.DatabaseContext;
 
 public class StoreMonstersContextFactory
     : IDesignTimeDbContextFactory<StoreMonstersContext>

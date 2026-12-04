@@ -1,8 +1,8 @@
-@DungeonsAndDragqueens_HostAddress = http://localhost:5209
+@TerminallyOnlineRpg_HostAddress = http://localhost:5209
 @Token = paste-login-token-here
 
 ### Register (password must contain at least 12 characters)
-POST {{DungeonsAndDragqueens_HostAddress}}/auth/register
+POST {{TerminallyOnlineRpg_HostAddress}}/auth/register
 Content-Type: application/json
 
 {
@@ -11,16 +11,16 @@ Content-Type: application/json
 }
 
 ### List your characters
-GET {{DungeonsAndDragqueens_HostAddress}}/StoreCharacters
+GET {{TerminallyOnlineRpg_HostAddress}}/StoreCharacters
 Authorization: Bearer {{Token}}
 Accept: application/json
 
 ### List available monsters
-GET {{DungeonsAndDragqueens_HostAddress}}/StoreMonsters?page=1&pageSize=100
+GET {{TerminallyOnlineRpg_HostAddress}}/StoreMonsters?page=1&pageSize=100
 Authorization: Bearer {{Token}}
 Accept: application/json
 
 ### List swords
-GET {{DungeonsAndDragqueens_HostAddress}}/StoreSwords
+GET {{TerminallyOnlineRpg_HostAddress}}/StoreSwords
 Authorization: Bearer {{Token}}
 Accept: application/json

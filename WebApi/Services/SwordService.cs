@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 public class SwordService(StoreMonstersContext database)
 {

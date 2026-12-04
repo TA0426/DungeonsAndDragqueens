@@ -1,4 +1,4 @@
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 public static class DungeonProgression
 {

@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.Core.Interfaces;
-using DungeonsAndDragqueens.Core.Services;
-using DungeonsAndDragqueens.WebApi.Services;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
-using DungeonsAndDragqueens.Core.Models;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.Core.Interfaces;
+using TerminallyOnlineRpg.Core.Services;
+using TerminallyOnlineRpg.WebApi.Services;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.Core.Models;
 using Microsoft.OpenApi;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

@@ -1,11 +1,11 @@
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace DungeonsAndDragqueens.Migrations;
+namespace TerminallyOnlineRpg.Migrations;
 
 [DbContext(typeof(StoreMonstersContext))]
 [Migration("20261022150000_AddWeaponsAndArmor")]

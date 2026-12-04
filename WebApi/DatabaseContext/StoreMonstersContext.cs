@@ -1,8 +1,8 @@
-namespace DungeonsAndDragqueens.WebApi.DatabaseContext;
+namespace TerminallyOnlineRpg.WebApi.DatabaseContext;
 
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.Core.Interfaces;
-using DungeonsAndDragqueens.Core.Models;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.Core.Interfaces;
+using TerminallyOnlineRpg.Core.Models;
 
 using Microsoft.EntityFrameworkCore;
 

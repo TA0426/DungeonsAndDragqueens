@@ -1,10 +1,10 @@
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 using System.Net.Http.Json;
-using DungeonsAndDragqueens.Core;
+using TerminallyOnlineRpg.Core;
 
 
-namespace DungeonsAndDragqueens.Tests;
+namespace TerminallyOnlineRpg.Tests;
 
 public class ApiTests
 {

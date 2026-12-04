@@ -1,8 +1,8 @@
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
 
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 public static class GameDataSeeder
 {

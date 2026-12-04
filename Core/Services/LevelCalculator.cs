@@ -1,4 +1,4 @@
-namespace DungeonsAndDragqueens.Core.Services;
+namespace TerminallyOnlineRpg.Core.Services;
 
 public class LevelCalculator
 {

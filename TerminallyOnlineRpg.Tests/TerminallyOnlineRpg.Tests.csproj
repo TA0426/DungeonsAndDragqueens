@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-  <ProjectReference Include="..\DungeonsAndDragqueens.csproj" />
+  <ProjectReference Include="..\TerminallyOnlineRpg.csproj" />
   </ItemGroup>
 
 </Project>

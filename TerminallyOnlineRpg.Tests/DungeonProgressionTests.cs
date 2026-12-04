@@ -1,6 +1,6 @@
-using DungeonsAndDragqueens.WebApi.Services;
+using TerminallyOnlineRpg.WebApi.Services;
 
-namespace DungeonsAndDragqueens.Tests;
+namespace TerminallyOnlineRpg.Tests;
 
 public class DungeonProgressionTests
 {

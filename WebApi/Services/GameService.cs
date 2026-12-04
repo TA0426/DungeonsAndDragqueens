@@ -1,9 +1,9 @@
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 using Microsoft.EntityFrameworkCore;
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.Core.Services;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.Core.Services;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 using System.Text.Json;
 
 

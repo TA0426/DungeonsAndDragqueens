@@ -1,9 +1,9 @@
-using DungeonsAndDragqueens.Core.Models;
-using DungeonsAndDragqueens.WebApi.DatabaseContext;
+using TerminallyOnlineRpg.Core.Models;
+using TerminallyOnlineRpg.WebApi.DatabaseContext;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace DungeonsAndDragqueens.WebApi.Services;
+namespace TerminallyOnlineRpg.WebApi.Services;
 
 public class AuthService(
     StoreMonstersContext database,

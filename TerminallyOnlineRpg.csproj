@@ -23,8 +23,8 @@
   </ItemGroup>
 
 <ItemGroup>
-  <Compile Remove="ConsoleApp/**/*.cs;DungeonsAndDragqueens.Tests/**/*.cs" />
-  <Content Remove="ConsoleApp\**;DungeonsAndDragqueens.Tests\**" />
-  <None Remove="ConsoleApp\**;DungeonsAndDragqueens.Tests\**" />
+  <Compile Remove="ConsoleApp/**/*.cs;TerminallyOnlineRpg.Tests/**/*.cs" />
+  <Content Remove="ConsoleApp\**;TerminallyOnlineRpg.Tests\**" />
+  <None Remove="ConsoleApp\**;TerminallyOnlineRpg.Tests\**" />
 </ItemGroup>
 </Project>

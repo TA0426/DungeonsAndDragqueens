@@ -1,7 +1,7 @@
-using DungeonsAndDragqueens.Core;
-using DungeonsAndDragqueens.Core.Services;
+using TerminallyOnlineRpg.Core;
+using TerminallyOnlineRpg.Core.Services;
 
-namespace DungeonsAndDragqueens.Tests;
+namespace TerminallyOnlineRpg.Tests;
 
 public class FightServiceTests
 {

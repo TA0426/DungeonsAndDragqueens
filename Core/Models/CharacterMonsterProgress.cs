@@ -1,4 +1,4 @@
-namespace DungeonsAndDragqueens.Core;
+namespace TerminallyOnlineRpg.Core;
 
 public class CharacterMonsterProgress
 {
